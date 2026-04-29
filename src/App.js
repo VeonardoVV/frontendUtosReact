@@ -1,22 +1,58 @@
-import logo from './logo.svg';
+
 import './App.css';
+import { useState } from 'react';
+
+import { CategoriaFormulario } from './components/CompCategoria';
+import { ProductoFormulario } from './components/CompProducto';
+import { ClienteFormulario } from './components/CompCliente';
+import { ProveedorFormulario } from './components/ComProveedor';
 
 function App() {
+
+  const [vista, setVista] = useState("producto");
+
+  const renderFormulario = () => {
+    switch (vista) {
+      case "producto":
+        return <ProductoFormulario />;
+
+      case "categoria":
+        return <CategoriaFormulario />;
+
+      case "cliente":
+        return <ClienteFormulario />;
+
+      case "proveedor":
+        return <ProveedorFormulario />;
+
+      default:
+        return <ProductoFormulario />;
+    }
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+
+        
+
+        <h1>Mini Sistema de Gestión</h1>
+
+        <p>Bienvenidos a React 🚀</p>
+
+        <h3>Formularios:</h3>
+
+        {/* MENÚ DINÁMICO */}
+        <div className="menu">
+          <button onClick={() => setVista("producto")}>Producto</button>
+          <button onClick={() => setVista("categoria")}>Categoría</button>
+          <button onClick={() => setVista("cliente")}>Cliente</button>
+          <button onClick={() => setVista("proveedor")}>Proveedor</button>
+        </div>
+
+        {/* FORMULARIO DINÁMICO */}
+        {renderFormulario()}
+
       </header>
     </div>
   );
